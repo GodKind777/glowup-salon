@@ -1,0 +1,29 @@
+{% extends 'salon/base.html' %}
+{% block title %}Booking Confirmed – GlowUp Salon{% endblock %}
+
+{% block content %}
+<div style="min-height: 80vh; display:flex; align-items:center; justify-content:center; padding: 8rem 5% 5rem; text-align:center;">
+  <div style="max-width:560px;">
+    <div style="font-size:5rem; margin-bottom:1.5rem;">🌸</div>
+    <h1 style="font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; color:var(--charcoal); margin-bottom:1rem;">You're All Set!</h1>
+    <p style="color:var(--warm-gray); font-size:1.05rem; line-height:1.8; margin-bottom:2rem;">
+      Your appointment request has been received. Our team will send a confirmation to your email within <strong>2 hours</strong> with your booking details.
+    </p>
+    <div style="background:var(--white); border-radius:16px; padding:1.5rem 2rem; box-shadow:var(--shadow); margin-bottom:2rem; text-align:left;">
+      <div style="display:flex; gap:0.8rem; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--cream-dark);">
+        <span>📍</span> <span style="font-size:0.9rem;">142 Rose Avenue, Suite 3, New York, NY 10001</span>
+      </div>
+      <div style="display:flex; gap:0.8rem; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--cream-dark);">
+        <span>📞</span> <span style="font-size:0.9rem;">(212) 555-0192</span>
+      </div>
+      <div style="display:flex; gap:0.8rem; align-items:center; padding:0.6rem 0;">
+        <span>🕐</span> <span style="font-size:0.9rem;">Mon–Sat: 9 AM – 7 PM</span>
+      </div>
+    </div>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="/" class="btn btn-outline">← Back to Home</a>
+      <a href="/booking/" class="btn btn-primary">Book Another</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

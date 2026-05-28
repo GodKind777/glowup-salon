@@ -1,0 +1,339 @@
+{% extends 'salon/base.html' %}
+{% block title %}GlowUp Salon – Premium Beauty & Wellness{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 72px;
+    background: linear-gradient(135deg, #FAF6F1 0%, #F5EDE4 50%, #EDD8CC 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -120px; right: -120px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,132,106,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(200,132,106,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 5%;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(200,132,106,0.12);
+    border: 1px solid rgba(200,132,106,0.3);
+    color: var(--rose-dark);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--rose); }
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--warm-gray);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(200,132,106,0.2);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--warm-gray); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* Photo collage */
+  .hero-visual { position: relative; height: 520px; }
+  .photo-card {
+    position: absolute;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .photo-card img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-main { width: 260px; height: 340px; top: 0; left: 50%; transform: translateX(-50%); }
+  .photo-side-1 { width: 180px; height: 200px; bottom: 0; left: 0; }
+  .photo-side-2 { width: 180px; height: 220px; bottom: 30px; right: 0; }
+  .photo-badge {
+    position: absolute;
+    bottom: 40px; left: -20px;
+    background: var(--white);
+    border-radius: 14px;
+    padding: 0.8rem 1.2rem;
+    box-shadow: var(--shadow-lg);
+    display: flex; align-items: center; gap: 0.7rem;
+    white-space: nowrap;
+    z-index: 10;
+  }
+  .photo-badge-icon { font-size: 1.5rem; }
+  .photo-badge-text { font-size: 0.8rem; font-weight: 600; }
+  .photo-badge-sub { font-size: 0.7rem; color: var(--warm-gray); }
+
+  /* ── SERVICES STRIP ── */
+  .services-strip { background: var(--white); padding: 5rem 5%; }
+  .service-card-home {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: all 0.25s;
+    cursor: default;
+  }
+  .service-card-home:hover { background: var(--charcoal); transform: translateY(-4px); }
+  .service-card-home:hover .sc-icon,
+  .service-card-home:hover .sc-name,
+  .service-card-home:hover .sc-desc,
+  .service-card-home:hover .sc-price { color: var(--white); }
+  .sc-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .sc-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.5rem; }
+  .sc-desc { font-size: 0.88rem; color: var(--warm-gray); margin-bottom: 1rem; line-height: 1.6; }
+  .sc-price { font-size: 1.1rem; font-weight: 700; color: var(--rose); }
+
+  /* ── WHY US ── */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .why-item {
+    background: var(--cream);
+    padding: 1.5rem;
+    border-radius: 14px;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .why-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .why-title { font-weight: 600; margin-bottom: 0.3rem; font-size: 0.95rem; }
+  .why-desc { font-size: 0.85rem; color: var(--warm-gray); line-height: 1.6; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section { background: var(--charcoal); }
+  .testimonials-section .section-title { color: var(--white); }
+  .testimonials-section .section-label { color: var(--rose-light); }
+  .tcard {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+  .stars { color: #F4B942; font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .tcard-text { color: rgba(255,255,255,0.85); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+  .tcard-name { color: var(--white); font-weight: 600; font-size: 0.9rem; }
+  .tcard-service { color: var(--rose-light); font-size: 0.8rem; margin-top: 0.2rem; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+    text-align: center;
+    padding: 6rem 5%;
+  }
+  .cta-section .section-title { color: var(--white); margin-bottom: 1rem; }
+  .cta-section p { color: rgba(255,255,255,0.85); font-size: 1.1rem; margin-bottom: 2.5rem; }
+
+  /* ── salon photos with SVG placeholders ── */
+  .salon-photo {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    border-radius: inherit;
+  }
+  .sp-1 { background: linear-gradient(135deg, #D4A574, #C8846A); }
+  .sp-2 { background: linear-gradient(135deg, #C8846A, #A06450); }
+  .sp-3 { background: linear-gradient(135deg, #E8B5A0, #D4A574); }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">✨ New York's Premier Salon</div>
+      <h1 class="hero-title">
+        Where Beauty<br>Meets <em>Artistry</em>
+      </h1>
+      <p class="hero-desc">
+        Step into a world of luxury beauty treatments. From precision haircuts to rejuvenating facials, our expert stylists craft your perfect look.
+      </p>
+      <div class="hero-actions">
+        <a href="/booking/" class="btn btn-primary">Book Appointment</a>
+        <a href="/services/" class="btn btn-outline">View Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num">1,200+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div>
+          <span class="stat-num">8 Yrs</span>
+          <span class="stat-label">Experience</span>
+        </div>
+        <div>
+          <span class="stat-num">18</span>
+          <span class="stat-label">Expert Stylists</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="photo-card photo-main">
+        <div class="salon-photo sp-1">💇‍♀️</div>
+      </div>
+      <div class="photo-card photo-side-1">
+        <div class="salon-photo sp-2">💆‍♀️</div>
+      </div>
+      <div class="photo-card photo-side-2">
+        <div class="salon-photo sp-3">💅</div>
+      </div>
+      <div class="photo-badge">
+        <span class="photo-badge-icon">⭐</span>
+        <div>
+          <div class="photo-badge-text">4.9 / 5.0 Rating</div>
+          <div class="photo-badge-sub">Based on 340+ reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="services-strip">
+  <div class="section-header" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+    <div>
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title">Our Signature<br>Services</h2>
+    </div>
+    <a href="/services/" class="btn btn-outline">All Services →</a>
+  </div>
+  <div class="grid-3">
+    {% for svc in featured_services %}
+    <div class="service-card-home">
+      <span class="sc-icon">{{ svc.icon }}</span>
+      <div class="sc-name">{{ svc.name }}</div>
+      <p class="sc-desc">{{ svc.desc }}</p>
+      <div class="sc-price">From {{ svc.price }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- WHY US -->
+<section style="padding: 5rem 5%; background: var(--cream);">
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:5rem; align-items:center; max-width:1200px; margin:0 auto;">
+    <div>
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title">Luxury Experience,<br>Every Visit</h2>
+      <p class="section-sub" style="margin-bottom:2rem;">We believe great beauty is about more than just looks — it's about how you feel. Every service is crafted with care.</p>
+      <div class="why-grid">
+        <div class="why-item">
+          <span class="why-icon">🏆</span>
+          <div>
+            <div class="why-title">Award-Winning Team</div>
+            <p class="why-desc">Certified professionals trained at top beauty schools worldwide.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">🌿</span>
+          <div>
+            <div class="why-title">Premium Products</div>
+            <p class="why-desc">Only organic, cruelty-free, and salon-exclusive brands.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">📅</span>
+          <div>
+            <div class="why-title">Easy Booking</div>
+            <p class="why-desc">Book online in seconds — pick your service, date, and time.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">💖</span>
+          <div>
+            <div class="why-title">Client First</div>
+            <p class="why-desc">Your satisfaction is our priority, every single appointment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative; height:480px;">
+      <div style="position:absolute; inset:0; background: linear-gradient(135deg, #E8B5A0, #C8846A); border-radius:24px; display:flex; align-items:center; justify-content:center; font-size:6rem;">🌸</div>
+      <div style="position:absolute; bottom:-20px; right:-20px; background:var(--white); border-radius:16px; padding:1.5rem; box-shadow:var(--shadow-lg); text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:600; color:var(--rose);">★ 4.9</div>
+        <div style="font-size:0.8rem; color:var(--warm-gray);">Client Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-header center" style="margin-bottom:3rem;">
+    <span class="section-label">Client Love</span>
+    <h2 class="section-title" style="color:var(--white);">What Our Clients Say</h2>
+  </div>
+  <div class="grid-3">
+    {% for t in testimonials %}
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p class="tcard-text">"{{ t.text }}"</p>
+      <div class="tcard-name">{{ t.name }}</div>
+      <div class="tcard-service">{{ t.service }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <span class="section-label" style="color:rgba(255,255,255,0.7);">Ready to Glow?</span>
+  <h2 class="section-title">Book Your Appointment Today</h2>
+  <p>Treat yourself to the beauty experience you deserve. Same-week slots available.</p>
+  <a href="/booking/" class="btn btn-white">Reserve My Spot →</a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,246 @@
+{% extends 'salon/base.html' %}
+{% block title %}Book an Appointment – GlowUp Salon{% endblock %}
+
+{% block extra_head %}
+<style>
+  .booking-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8rem 5% 5rem;
+    align-items: start;
+  }
+
+  .booking-form-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .booking-form-card h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+  .booking-form-card p {
+    color: var(--warm-gray);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+  .booking-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--charcoal);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: all 0.25s;
+    margin-top: 0.5rem;
+  }
+  .booking-submit:hover { background: var(--rose); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,132,106,0.35); }
+
+  /* Sidebar */
+  .booking-sidebar { display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: 100px; }
+
+  .info-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 1.8rem;
+    box-shadow: var(--shadow);
+  }
+  .info-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 1.2rem; color: var(--charcoal); }
+  .info-row { display: flex; gap: 0.8rem; align-items: flex-start; margin-bottom: 1rem; }
+  .info-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .info-label { font-size: 0.8rem; color: var(--warm-gray); margin-bottom: 0.15rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+  .info-val { font-size: 0.9rem; color: var(--charcoal); font-weight: 500; }
+
+  .popular-services { list-style: none; }
+  .popular-services li {
+    display: flex; justify-content: space-between;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+    font-size: 0.9rem;
+  }
+  .popular-services li:last-child { border-bottom: none; }
+  .ps-price { color: var(--rose); font-weight: 600; }
+
+  .policy-box {
+    background: linear-gradient(135deg, rgba(200,132,106,0.1), rgba(200,132,106,0.05));
+    border: 1px solid rgba(200,132,106,0.2);
+    border-radius: 14px;
+    padding: 1.4rem;
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    line-height: 1.7;
+  }
+  .policy-box strong { color: var(--charcoal); }
+
+  /* Steps progress */
+  .form-steps {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+  }
+  .step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+  }
+  .step::after {
+    content: '';
+    position: absolute;
+    top: 14px; right: -50%;
+    width: 100%; height: 2px;
+    background: var(--cream-dark);
+    z-index: 0;
+  }
+  .step:last-child::after { display: none; }
+  .step-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--cream-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin: 0 auto 0.4rem;
+    position: relative; z-index: 1;
+    color: var(--warm-gray);
+  }
+  .step.active .step-dot { background: var(--rose); color: var(--white); }
+  .step-label { font-size: 0.7rem; color: var(--warm-gray); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .errorlist { list-style: none; color: #c0392b; font-size: 0.82rem; margin-top: 0.3rem; }
+
+  @media (max-width: 900px) {
+    .booking-layout { grid-template-columns: 1fr; }
+    .booking-sidebar { position: static; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="booking-layout">
+
+  <!-- FORM -->
+  <div class="booking-form-card">
+    <h1>Book Your Appointment</h1>
+    <p>Fill in your details below and we'll confirm your slot via email within 2 hours.</p>
+
+    <div class="form-steps">
+      <div class="step active"><div class="step-dot">1</div><div class="step-label">Your Info</div></div>
+      <div class="step active"><div class="step-dot">2</div><div class="step-label">Service</div></div>
+      <div class="step active"><div class="step-dot">3</div><div class="step-label">Date & Time</div></div>
+      <div class="step"><div class="step-dot">4</div><div class="step-label">Confirm</div></div>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="{{ form.client_name.id_for_label }}">Full Name</label>
+          {{ form.client_name }}
+          {% if form.client_name.errors %}<ul class="errorlist">{% for e in form.client_name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        <div class="form-group">
+          <label for="{{ form.client_phone.id_for_label }}">Phone Number</label>
+          {{ form.client_phone }}
+          {% if form.client_phone.errors %}<ul class="errorlist">{% for e in form.client_phone.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.client_email.id_for_label }}">Email Address</label>
+        {{ form.client_email }}
+        {% if form.client_email.errors %}<ul class="errorlist">{% for e in form.client_email.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.service.id_for_label }}">Select Service</label>
+        {{ form.service }}
+        {% if form.service.errors %}<ul class="errorlist">{% for e in form.service.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="{{ form.date.id_for_label }}">Preferred Date</label>
+          {{ form.date }}
+          {% if form.date.errors %}<ul class="errorlist">{% for e in form.date.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        <div class="form-group">
+          <label for="{{ form.time.id_for_label }}">Preferred Time</label>
+          {{ form.time }}
+          {% if form.time.errors %}<ul class="errorlist">{% for e in form.time.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.notes.id_for_label }}">Special Requests <span style="color:var(--warm-gray); font-weight:400;">(optional)</span></label>
+        {{ form.notes }}
+      </div>
+
+      <button type="submit" class="booking-submit">✨ Confirm My Appointment</button>
+    </form>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="booking-sidebar">
+    <div class="info-card">
+      <h3>Salon Info</h3>
+      <div class="info-row">
+        <span class="info-icon">📍</span>
+        <div>
+          <div class="info-label">Address</div>
+          <div class="info-val">142 Rose Avenue, Suite 3<br>New York, NY 10001</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🕐</span>
+        <div>
+          <div class="info-label">Hours</div>
+          <div class="info-val">Mon – Sat: 9 AM – 7 PM<br>Sunday: Closed</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📞</span>
+        <div>
+          <div class="info-label">Phone</div>
+          <div class="info-val">(212) 555-0192</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>Popular Services</h3>
+      <ul class="popular-services">
+        <li><span>Haircut & Style</span><span class="ps-price">$65</span></li>
+        <li><span>Balayage</span><span class="ps-price">$145+</span></li>
+        <li><span>Signature Facial</span><span class="ps-price">$85</span></li>
+        <li><span>Gel Manicure</span><span class="ps-price">$50</span></li>
+        <li><span>Bridal Package</span><span class="ps-price">$280</span></li>
+      </ul>
+    </div>
+
+    <div class="policy-box">
+      <strong>📋 Booking Policy</strong><br><br>
+      We'll send a confirmation email within 2 hours. Please arrive 10 minutes early.<br><br>
+      <strong>Cancellations</strong> must be made 24 hours in advance to avoid a 50% fee.
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends 'salon/base.html' %}
+{% block title %}Services & Pricing – GlowUp Salon{% endblock %}
+
+{% block extra_head %}
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, #2A2420 0%, #3D302A 100%);
+    padding: 9rem 5% 5rem;
+    text-align: center;
+  }
+  .page-hero .section-label { color: var(--rose-light); }
+  .page-hero .section-title { color: var(--white); }
+  .page-hero p { color: rgba(255,255,255,0.7); font-size: 1.05rem; max-width: 500px; margin: 0 auto; }
+
+  .services-main { padding: 5rem 5%; }
+  .category-block { margin-bottom: 4rem; }
+  .category-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--cream-dark);
+  }
+  .cat-icon { font-size: 2rem; }
+  .cat-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--charcoal); }
+
+  .service-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 1.4rem;
+    background: var(--white);
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 2px 12px rgba(42,36,32,0.06);
+    transition: all 0.2s;
+    gap: 1rem;
+  }
+  .service-item:hover {
+    box-shadow: var(--shadow);
+    transform: translateX(4px);
+    border-left: 3px solid var(--rose);
+  }
+  .si-name { font-weight: 600; font-size: 0.98rem; color: var(--charcoal); margin-bottom: 0.25rem; }
+  .si-desc { font-size: 0.85rem; color: var(--warm-gray); line-height: 1.5; }
+  .si-right { display: flex; gap: 1.5rem; align-items: center; flex-shrink: 0; }
+  .si-duration { font-size: 0.82rem; color: var(--warm-gray); white-space: nowrap; }
+  .si-price { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--rose); white-space: nowrap; }
+
+  .booking-cta {
+    background: var(--charcoal);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    margin-top: 3rem;
+  }
+  .booking-cta h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; margin-bottom: 0.8rem; }
+  .booking-cta p { color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; }
+
+  @media (max-width: 640px) {
+    .service-item { flex-direction: column; align-items: flex-start; }
+    .si-right { align-self: flex-end; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <span class="section-label">Transparent Pricing</span>
+  <h1 class="section-title" style="margin-bottom:1rem;">Our Services</h1>
+  <p>Premium beauty treatments with no hidden fees. Every service includes a complimentary consultation.</p>
+</div>
+
+<div class="services-main">
+  {% for cat in categories %}
+  <div class="category-block">
+    <div class="category-header">
+      <span class="cat-icon">{{ cat.icon }}</span>
+      <span class="cat-title">{{ cat.name }}</span>
+    </div>
+    {% for item in cat.items %}
+    <div class="service-item">
+      <div>
+        <div class="si-name">{{ item.name }}</div>
+        <div class="si-desc">{{ item.desc }}</div>
+      </div>
+      <div class="si-right">
+        <span class="si-duration">🕐 {{ item.duration }}</span>
+        <span class="si-price">{{ item.price }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+
+  <div class="booking-cta">
+    <h3>Ready to book your service?</h3>
+    <p>Our stylists are available Monday–Saturday, 9 AM to 7 PM. Same-week appointments often available.</p>
+    <a href="/booking/" class="btn btn-primary">Book an Appointment →</a>
+  </div>
+</div>
+{% endblock %}
